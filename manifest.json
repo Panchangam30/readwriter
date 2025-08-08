@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "ReadWriter",
+  "version": "0.1.0",
+  "description": "Reads the page aloud and posts auto summaries every N sentences in a chat-style UI.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ReadWriter"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["contentScript.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "options_page": "options.html"
+} 
